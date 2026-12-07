@@ -22,7 +22,7 @@ import vo.vortex.common.ZArray;
 import vo.vortex.configuration.properties.ServerConfigurationProperties;
 import vo.vortex.core.ZContext;
 import vo.vortex.enums.HeaderEnum;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.exception.ZFException;
 import vo.vortex.http.ArrayRange;
 import vo.vortex.http.TF;
@@ -94,7 +94,7 @@ public class HttpRequestParser {
 		final int bodySI = AU.search(ba, BOUNDARY_PREFIX + boundary, 1, 0);
 
 		if (bodySI <= -1) {
-			throw new ZFException("上传文件不存在", HttpStatusEnum.HTTP_400.getStatus());
+			throw new ZFException("上传文件不存在", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final List<Integer> boundaryIndexList = new ArrayList<>();

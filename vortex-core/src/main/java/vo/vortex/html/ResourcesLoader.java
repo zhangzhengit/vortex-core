@@ -20,7 +20,7 @@ import vo.vortex.common.AU;
 import vo.vortex.common.STU;
 import vo.vortex.configuration.properties.ServerConfigurationProperties;
 import vo.vortex.core.ZContext;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.exception.ResourceNotExistException;
 
 /**
@@ -83,7 +83,7 @@ public class ResourcesLoader {
 		try {
 			fileReader = new FileReader(name);
 		} catch (final FileNotFoundException e1) {
-			throw new ResourceNotExistException(resourceName, HttpStatusEnum.HTTP_404.getStatus());
+			throw new ResourceNotExistException(resourceName, HttpStatusCodeEnum.HTTP_404.getStatusCode());
 		}
 
 		try (BufferedReader bufferedReader = new BufferedReader(fileReader)) {
@@ -137,7 +137,7 @@ public class ResourcesLoader {
 			final FIS fis = new FIS(fileInputStream, file);
 			return fis;
 		} catch (final FileNotFoundException e1) {
-			throw new ResourceNotExistException(resourceName, HttpStatusEnum.HTTP_404.getStatus());
+			throw new ResourceNotExistException(resourceName, HttpStatusCodeEnum.HTTP_404.getStatusCode());
 		}
 	}
 
@@ -179,7 +179,7 @@ public class ResourcesLoader {
 		try {
 			fileInputStream = new FileInputStream(new File(fileName));
 		} catch (final FileNotFoundException e1) {
-			throw new ResourceNotExistException(resourceName, HttpStatusEnum.HTTP_404.getStatus());
+			throw new ResourceNotExistException(resourceName, HttpStatusCodeEnum.HTTP_404.getStatusCode());
 		}
 
 		final byte[] byteArray = readByteArrayFromInputStream(fileInputStream);
@@ -293,7 +293,7 @@ public class ResourcesLoader {
 
 		if (inputStream == null) {
 			// FIXME 2025年12月8日 17:51:22 zhangzhen : 这里提示详细一点，具体时候那个资源
-			throw new ResourceNotExistException(resourceName, HttpStatusEnum.HTTP_404.getStatus());
+			throw new ResourceNotExistException(resourceName, HttpStatusCodeEnum.HTTP_404.getStatusCode());
 		}
 		return new FIS(inputStream, staticFile);
 	}

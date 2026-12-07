@@ -45,7 +45,7 @@ import vo.vortex.configuration.properties.ServerConfigurationProperties;
 import vo.vortex.core.ZContext;
 import vo.vortex.enums.CTEnum;
 import vo.vortex.enums.ContentTypeEnum;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.enums.MethodEnum;
 import vo.vortex.enums.QPSHandlingEnum;
 import vo.vortex.exception.FormPairParseException;
@@ -627,7 +627,7 @@ public class Task {
 					Task.setZPathVariableValue(parameters, pI, type, v);
 					zpvPI++;
 				} catch (final NumberFormatException e) {
-					throw new PathVariableException(p.getName() + STU.EQUALS + v, HttpStatusEnum.HTTP_400.getStatus());
+					throw new PathVariableException(p.getName() + STU.EQUALS + v, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 
 				// FIXME 2023年11月8日 下午10:47:54 zhanghen: TODO 继续支持 校验注解
@@ -679,7 +679,7 @@ public class Task {
 				final String headerValue = request.getHeader(name);
 				if ((headerValue == null) && requestHeader.required()) {
 					final String message = "请求方法[" + path + "]的header[" + p.getName() + "]不存在";
-					throw new FormPairParseException(message, HttpStatusEnum.HTTP_400.getStatus());
+					throw new FormPairParseException(message, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 				parameters[pI] = headerValue;
 				pI++;
@@ -693,7 +693,7 @@ public class Task {
 				final ZCookie ck = request.getCookie(cookieName);
 				if ((ck == null) && zcv.required()) {
 					final String message = "请求方法[" + path + "]缺少名为[" + cookieName + "]的Cookie";
-					throw new FormPairParseException(message, HttpStatusEnum.HTTP_400.getStatus());
+					throw new FormPairParseException(message, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 
 				if (ck != null) {
@@ -717,7 +717,7 @@ public class Task {
 				// 以后再看要不要修复，反正这个bug可以正常运行
 
 				if (AU.isEmpty(request.getOriginalRequestBytes())) {
-					throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在", HttpStatusEnum.HTTP_400.getStatus());
+					throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 
 				final List<FormData> fdList = HttpRequestParser.readFileFormData(request.getOriginalRequestBytes(),
@@ -725,7 +725,7 @@ public class Task {
 				final Optional<FormData> findAny = fdList.stream().filter(fd -> fd.getName().equals(p.getName()))
 						.findAny();
 				if (!findAny.isPresent()) {
-					throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在", HttpStatusEnum.HTTP_400.getStatus());
+					throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 
 				if (request.getTf() != null) {
@@ -734,7 +734,7 @@ public class Task {
 					// 走到这，说明是读到内存的，所以构造ByteArrayInputStream
 					if (findAny.get().getBody() == null) {
 						throw new FormPairParseException("上传文件的[" + p.getName() + "]的内容不存在",
-								HttpStatusEnum.HTTP_400.getStatus());
+								HttpStatusCodeEnum.HTTP_400.getStatusCode());
 					}
 
 					final InputStream inputStream = new ByteArrayInputStream(findAny.get().getBody());
@@ -759,7 +759,7 @@ public class Task {
 			final String path, final int pI,
 			final Parameter p) {
 		if ((request.getTf() == null) || !p.getName().equals(request.getTf().getName())) {
-			throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在", HttpStatusEnum.HTTP_400.getStatus());
+			throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final File file = request.getTf().getFile();
@@ -833,14 +833,14 @@ public class Task {
 
 			if (requestParam.required() && (value == null)) {
 				throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在",
-						HttpStatusEnum.HTTP_400.getStatus());
+						HttpStatusCodeEnum.HTTP_400.getStatusCode());
 			}
 
 			try {
 				return Task.setValue(parameters, pI, p, value);
 			} catch (final NumberFormatException e) {
 				throw new ParsingRequestParamException(p.getName() + STU.EQUALS + value,
-						HttpStatusEnum.HTTP_400.getStatus());
+						HttpStatusCodeEnum.HTTP_400.getStatusCode());
 			}
 
 		}
@@ -853,18 +853,18 @@ public class Task {
 					return Task.setValue(parameters, pI, p, defaultValue);
 				} catch (final Exception e) {
 					throw new FormPairParseException(p.getName() + " = " + defaultValue,
-							HttpStatusEnum.HTTP_400.getStatus());
+							HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 			}
 			throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在",
-					HttpStatusEnum.HTTP_400.getStatus());
+					HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final List<FormData> fdList = HttpRequestParser.readFileFormData(request.getOriginalRequestBytes(),
 				request.getContentType(), request.getBoundary());
 		if (CU.isEmpty(fdList)) {
 			throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在",
-					HttpStatusEnum.HTTP_400.getStatus());
+					HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final Optional<FormData> findAny = fdList.stream()
@@ -875,7 +875,7 @@ public class Task {
 		if (!findAny.isPresent()) {
 
 			throw new FormPairParseException("请求方法[" + path + "]的参数[" + p.getName() + "]不存在",
-					HttpStatusEnum.HTTP_400.getStatus());
+					HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		return Task.setValue(parameters, pI, p, findAny.get().getValue());

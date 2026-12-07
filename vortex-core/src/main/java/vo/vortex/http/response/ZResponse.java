@@ -9,6 +9,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
+import org.w3c.dom.css.ElementCSSInlineStyle;
+
 import vo.vortex.common.AU;
 import vo.vortex.common.Hash;
 import vo.vortex.common.STU;
@@ -21,7 +23,7 @@ import vo.vortex.enums.AcceptEncodingEnum;
 import vo.vortex.enums.ConnectionEnum;
 import vo.vortex.enums.ETagEnum;
 import vo.vortex.enums.HeaderEnum;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.enums.TransferEncodingEnum;
 import vo.vortex.html.FIS;
 import vo.vortex.http.ZConnection;
@@ -106,7 +108,7 @@ public class ZResponse {
 
 	private static final byte[] CRLF_BYTES = STU.CRLF_BYTES;
 
-	public static final int HTTP_STATUS_200 = HttpStatusEnum.HTTP_200.getStatus();
+	public static final int HTTP_STATUS_CODE_200 = HttpStatusCodeEnum.HTTP_200.getStatusCode();
 
 	private static final byte[] ZERO_RNRN_BYTES = ("0" + STU.CRLFCRLF).getBytes();
 
@@ -134,8 +136,11 @@ public class ZResponse {
 	private volatile boolean isBodyStream = false;
 	private String contentType;
 	private byte[] contentTypeBytes;
-	private int httpStatus = HTTP_STATUS_200;
+	private HttpStatusCodeEnum httpStatusCodeEnum = null;
+	private int httpStatusCode = HTTP_STATUS_CODE_200;
+	private byte[] reasonPhrase = null;
 	private boolean contentTypeHasBeenSet = false;
+
 
 	/**
 	 * 与headerList分开，本属性专门存放Set-Cookie头，因为此头可以重复，且响应多个Cookie的话必须重复
@@ -211,8 +216,19 @@ public class ZResponse {
 		return this;
 	}
 
-	public ZResponse httpStatus(final int httpStatus) {
-		this.httpStatus = httpStatus;
+	/**
+	 * 此方法优先于httpStatusCode被使用，即：和httpStatusCode方法都被调用了，则以本方法为准
+	 *
+	 * @param httpStatusEnum
+	 * @return
+	 */
+	public ZResponse httpStatusCodeEnum(final HttpStatusCodeEnum httpStatusEnum) {
+		this.httpStatusCodeEnum = httpStatusEnum;
+		return this;
+	}
+
+	public ZResponse httpStatusCode(final int httpStatus) {
+		this.httpStatusCode = httpStatus;
 		return this;
 	}
 
@@ -438,7 +454,7 @@ public class ZResponse {
 			if (IF_NONE_MATCH != null) {
 				final String eTag = ETagEnum.STRONG.handle(file.length() + "-" + file.lastModified());
 				if (eTag.equals(IF_NONE_MATCH)) {
-					this.httpStatus(HttpStatusEnum.HTTP_304.getStatus());
+					this.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_304);
 					r304 = true;
 				}
 			} else {
@@ -447,7 +463,8 @@ public class ZResponse {
 				if (IF_MODIFIED_SINCE != null) {
 					final long IF_MODIFIED_SINCE_TIME = ZDateUtil.toTimestampMillis(IF_MODIFIED_SINCE);
 					if (lastModified <= IF_MODIFIED_SINCE_TIME) {
-						this.httpStatus(HttpStatusEnum.HTTP_304.getStatus());
+//						this.httpStatusCode(HttpStatusCodeEnum.HTTP_304.getStatusCode());
+						this.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_304);
 						r304 = true;
 					}
 				}
@@ -573,7 +590,7 @@ public class ZResponse {
 
 		final String ifNoneMatch = request.getHeader(HeaderEnum.IF_NONE_MATCH.getName());
 		if ((ifNoneMatch != null) && Objects.equals(eTag, ifNoneMatch)) {
-			this.httpStatus(HttpStatusEnum.HTTP_304.getStatus());
+			this.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_304);
 			this.clearBody();
 		}
 	}
@@ -651,8 +668,26 @@ public class ZResponse {
 	 */
 	private void addStatusLine() {
 		this.arrayAdd(HTTP_1_1_BYTES);
-		this.arrayAdd(HttpStatusBytes.of(this.getHttpStatus()));
+
+		final HttpStatusCodeEnum e = this.getHttpStatusCodeEnum();
+		if (e != null) {
+			this.arrayAdd(HttpStatusCodeBytes.of(e.getStatusCode()));
+			this.arrayAdd(STU.SAPCE_BYTE);
+			this.arrayAdd(e.getReasonPhraseBytes());
+		} else {
+			this.arrayAdd(HttpStatusCodeBytes.of(this.getHttpStatusCode()));
+			this.arrayAdd(STU.SAPCE_BYTE);
+			final byte[] rp = this.getReasonPhrase();
+			if (rp != null) {
+				this.arrayAdd(rp);
+			} else {
+				final byte[] reasonPhraseBytes = HttpStatusCodeEnum.reasonPhraseBytesOf(this.getHttpStatusCode());
+				this.arrayAdd(reasonPhraseBytes);
+			}
+		}
+
 		this.arrayAdd(CRLF_BYTES);
+
 	}
 
 	private void arrayAdd(final byte[] ba) {
@@ -707,7 +742,7 @@ public class ZResponse {
 	public ZResponse body(final byte[] body) {
 		this.checkBIC();
 
-		if (this.getHttpStatus() == HttpStatusEnum.HTTP_204.getStatus()) {
+		if (this.getHttpStatusCode() == HttpStatusCodeEnum.HTTP_204.getStatusCode()) {
 			return this;
 		}
 
@@ -746,7 +781,7 @@ public class ZResponse {
 			return this;
 		}
 
-		if (this.getHttpStatus() == HttpStatusEnum.HTTP_204.getStatus()) {
+		if (this.getHttpStatusCode() == HttpStatusCodeEnum.HTTP_204.getStatusCode()) {
 			return this;
 		}
 
@@ -765,19 +800,22 @@ public class ZResponse {
 		}
 
 		// FIXME 2026年6月20日 07:12:04 zhangzhen : 大String在此getBytes成为内存热点，要不要改为ZstdOutputStream流式响应?
-		if (this.getHttpStatus() == HttpStatusEnum.HTTP_204.getStatus()) {
+		if (this.getHttpStatusCode() == HttpStatusCodeEnum.HTTP_204.getStatusCode()) {
 			return this;
 		}
 
 		return this.body(body.getBytes());
 	}
 
-	public int getHttpStatus() {
-		return this.httpStatus;
+	public int getHttpStatusCode() {
+		return this.httpStatusCode;
 	}
 
 	public boolean isOk() {
-		return this.httpStatus == HTTP_STATUS_200;
+		final HttpStatusCodeEnum e = this.getHttpStatusCodeEnum();
+		return e != null
+				? e.getStatusCode() == HttpStatusCodeEnum.HTTP_200.getStatusCode()
+				: this.httpStatusCode == HTTP_STATUS_CODE_200;
 	}
 
 	/**
@@ -829,7 +867,7 @@ public class ZResponse {
 //			this.httpStatus(HttpStatusEnum.HTTP_204.getStatus());
 //		}
 
-		if (this.getHttpStatus() == HttpStatusEnum.HTTP_204.getStatus()) {
+		if (this.getHttpStatusCode() == HttpStatusCodeEnum.HTTP_204.getStatusCode()) {
 			this.clearBody();
 			this.removeContentHeaderWhen204();
 		}
@@ -918,7 +956,7 @@ public class ZResponse {
 		final byte[] compressBody = this.compressBody();
 
 		// 根据压缩后的body设置Content-Length头
-		if (this.getHttpStatus() != HttpStatusEnum.HTTP_204.getStatus()) {
+		if (this.getHttpStatusCode() != HttpStatusCodeEnum.HTTP_204.getStatusCode()) {
 			this.header(HeaderEnum.CONTENT_LENGTH.getNameBytes(),
 					String.valueOf(compressBody == null ? 0 : compressBody.length).getBytes());
 		}
@@ -975,6 +1013,31 @@ public class ZResponse {
 				this.headerList.subList(this.initHLS, this.headerList.size()).clear();
 			}
 		}
+	}
+
+	public HttpStatusCodeEnum getHttpStatusCodeEnum() {
+		return this.httpStatusCodeEnum;
+	}
+
+	public void setHttpStatusEnum(final HttpStatusCodeEnum httpStatusEnum) {
+		this.httpStatusCodeEnum = httpStatusEnum;
+	}
+
+	public byte[] getReasonPhrase() {
+		return this.reasonPhrase;
+	}
+
+	/**
+	 * 此值优先于status code默认的，比如200默认的OK，如果在此设值VO，则响应200 VO
+	 *
+	 * @param reasonPhrase
+	 */
+	public void reasonPhrase(final byte[] reasonPhrase) {
+		this.reasonPhrase = reasonPhrase;
+	}
+
+	public void reasonPhrase(final String reasonPhrase) {
+		this.reasonPhrase = STU.isEmpty(reasonPhrase) ? null : reasonPhrase.getBytes();
 	}
 
 }

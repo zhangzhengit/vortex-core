@@ -8,7 +8,7 @@ import vo.vortex.enums.AccessDeniedCodeEnum;
 import vo.vortex.enums.ConnectionEnum;
 import vo.vortex.enums.ContentTypeEnum;
 import vo.vortex.enums.HeaderEnum;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 
 /**
  * 一些响应
@@ -20,14 +20,14 @@ import vo.vortex.enums.HttpStatusEnum;
 public class ReU {
 
 	private static final byte[] SERVICE_UNAVAILABLE_RESPONSE =
-								("HTTP/1.1 " + HttpStatusEnum.HTTP_503.getStatus() + " " + HttpStatusEnum.HTTP_503.getMessage() + "\r\n" +
+								("HTTP/1.1 " + HttpStatusCodeEnum.HTTP_503.getStatusCode() + " " + HttpStatusCodeEnum.HTTP_503.getReasonPhrase() + "\r\n" +
 							    "Content-Length: 0\r\n" +
 							    "Connection: close\r\n" +
 							    "\r\n")
 							    .getBytes(StandardCharsets.ISO_8859_1);
 
 	private static final byte[] BAD_REQUEST_RESPONSE =
-			("HTTP/1.1 " + HttpStatusEnum.HTTP_400.getStatus() + " " + HttpStatusEnum.HTTP_400.getMessage() + "\r\n" +
+			("HTTP/1.1 " + HttpStatusCodeEnum.HTTP_400.getStatusCode() + " " + HttpStatusCodeEnum.HTTP_400.getReasonPhrase() + "\r\n" +
 					"Content-Length: 0\r\n" +
 					"Connection: close\r\n" +
 					"\r\n")
@@ -43,14 +43,14 @@ public class ReU {
 
 	public static ZResponse response429(final String message, final boolean keepAlive) {
 		return jsonResponse(keepAlive)
-				.httpStatus(HttpStatusEnum.HTTP_429.getStatus())
-				.body(J.toJSONString(CR.error(HttpStatusEnum.HTTP_429.getMessage() + " " + message)));
+				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_429)
+				.body(J.toJSONString(CR.error(HttpStatusCodeEnum.HTTP_429.getReasonPhrase() + " " + message)));
 	}
 
 	public static ZResponse response429API() {
 		return new ZResponse()
 						.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes())
-						.httpStatus(HttpStatusEnum.HTTP_429.getStatus())
+						.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_429)
 						.header(HeaderEnum.CONNECTION.getNameBytes(), ConnectionEnum.CLOSE.getValueBytes())
 						.body(J.toJSONString(CR.error(AccessDeniedCodeEnum.API.getCode(),
 								AccessDeniedCodeEnum.API.getInternalMessage())));
@@ -59,7 +59,7 @@ public class ReU {
 	public static ZResponse response429ZSESSIONID() {
 		return new ZResponse()
 						.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes())
-						.httpStatus(HttpStatusEnum.HTTP_429.getStatus())
+						.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_429)
 						.header(HeaderEnum.CONNECTION.getNameBytes(), ConnectionEnum.CLOSE.getValueBytes())
 						.body(J.toJSONString(CR.error(AccessDeniedCodeEnum.ZSESSIONID.getCode(),
 								AccessDeniedCodeEnum.ZSESSIONID.getMessageToClient())));
@@ -67,30 +67,30 @@ public class ReU {
 
 	public static ZResponse response405(final String message, final boolean keepAlive) {
 		final ZResponse r = jsonResponse(keepAlive)
-				.httpStatus(HttpStatusEnum.HTTP_405.getStatus())
-				.body(J.toJSONString(CR.error(HttpStatusEnum.HTTP_405.getMessage() + " " + message)))
+				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_405)
+				.body(J.toJSONString(CR.error(HttpStatusCodeEnum.HTTP_405.getReasonPhrase() + " " + message)))
 				;
 		return r;
 	}
 
 	public static ZResponse response404(final String message, final boolean keepAlive) {
 		final ZResponse r = jsonResponse(keepAlive)
-				.httpStatus(HttpStatusEnum.HTTP_404.getStatus())
-				.body(J.toJSONString(CR.error(HttpStatusEnum.HTTP_404.getMessage() + " " + message)));
+				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_404)
+				.body(J.toJSONString(CR.error(HttpStatusCodeEnum.HTTP_404.getReasonPhrase() + " " + message)));
 		return r;
 	}
 
 	public static ZResponse response400(final String message, final boolean keepAlive) {
 		final ZResponse r = jsonResponse(keepAlive)
-				.httpStatus(HttpStatusEnum.HTTP_400.getStatus())
-				.body(J.toJSONString(CR.error(HttpStatusEnum.HTTP_400.getMessage() + " " + message)));
+				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_400)
+				.body(J.toJSONString(CR.error(HttpStatusCodeEnum.HTTP_400.getReasonPhrase() + " " + message)));
 		return r;
 	}
 
 	public static ZResponse response431(final String message, final boolean keepAlive) {
 		final ZResponse r = jsonResponse(keepAlive)
-				.httpStatus(HttpStatusEnum.HTTP_431.getStatus())
-				.body(J.toJSONString(CR.error(HttpStatusEnum.HTTP_431.getMessage() + " " + message)));
+				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_431)
+				.body(J.toJSONString(CR.error(HttpStatusCodeEnum.HTTP_431.getReasonPhrase() + " " + message)));
 		return r;
 	}
 

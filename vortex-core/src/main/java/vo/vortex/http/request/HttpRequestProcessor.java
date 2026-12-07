@@ -166,6 +166,12 @@ public class HttpRequestProcessor {
 	public HttpParseStatusEnum checkURI(final PD pd) {
 
 		final byte[] requestURIBytes = ZRequest.parseRequestURIBytes(pd.getRequestLineBytes());
+		if(requestURIBytes == null) {
+			final ZResponse response400 = ReU.response400(new String(pd.getRequestLineBytes()), false);
+			pd.setException(response400);
+			return HttpParseStatusEnum.EXCEPTION;
+		}
+
 		pd.setRequestURIBytes(requestURIBytes);
 
 		final byte[] pathBytes = ZRequest.parsePATHBytes(requestURIBytes);

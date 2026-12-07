@@ -6,7 +6,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import vo.vortex.common.RU;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.exception.ValidatedException;
 
 /**
@@ -33,7 +33,7 @@ public class ZMailValidator implements ZCustomValidator {
 			if (!matcher.matches()) {
 				final String message = object.getClass().getSimpleName() + "." + field.getName() + "值[" + email
 						+ "]不符合邮箱地址规则";
-				throw new ValidatedException(message, HttpStatusEnum.HTTP_400.getStatus());
+				throw new ValidatedException(message, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 			}
 		} else if (email instanceof Set) {
 			final Set set = (Set) email;
@@ -42,7 +42,7 @@ public class ZMailValidator implements ZCustomValidator {
 				if (!matcher.matches()) {
 					final String message = object.getClass().getSimpleName() + "." + field.getName() + "值[" + e
 							+ "]不符合邮箱地址规则";
-					throw new ValidatedException(message, HttpStatusEnum.HTTP_400.getStatus());
+					throw new ValidatedException(message, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 				}
 			}
 		}

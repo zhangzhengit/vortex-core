@@ -10,7 +10,7 @@ import vo.vortex.enums.ConnectionEnum;
 import vo.vortex.enums.ContentTypeEnum;
 import vo.vortex.enums.ETagEnum;
 import vo.vortex.enums.HeaderEnum;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.enums.SameSiteEnum;
 import vo.vortex.exception.ZControllerAdviceActuator;
 import vo.vortex.exception.ZControllerAdviceThrowable;
@@ -51,8 +51,8 @@ public class HTTPResponseProcessor {
 
 			final int httpStatus = ZControllerAdviceThrowable.findHttpStatus(e);
 			final ZResponse response = new ZResponse()
-					.httpStatus(
-							httpStatus != ZFException.NOT_SET ? httpStatus : HttpStatusEnum.HTTP_500.getStatus())
+					.httpStatusCode(
+							httpStatus != ZFException.NOT_SET ? httpStatus : HttpStatusCodeEnum.HTTP_500.getStatusCode())
 					.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes())
 					.body(J.toJSONString(r));
 

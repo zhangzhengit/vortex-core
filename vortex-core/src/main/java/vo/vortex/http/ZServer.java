@@ -108,6 +108,9 @@ public class ZServer {
 
 		while (true) {
 			final Socket socket = ZServer.accept(serverSocket);
+			if ((serverSocket != null) && serverSocket.isClosed()) {
+				break;
+			}
 			if (socket == null) {
 				continue;
 			}

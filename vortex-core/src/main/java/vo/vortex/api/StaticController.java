@@ -27,7 +27,7 @@ import vo.vortex.enums.AcceptEncodingEnum;
 import vo.vortex.enums.CacheControlEnum;
 import vo.vortex.enums.ContentTypeEnum;
 import vo.vortex.enums.HeaderEnum;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.enums.ZQPSLimitationEnum;
 import vo.vortex.html.FIS;
 import vo.vortex.html.ResourcesLoader;
@@ -85,9 +85,9 @@ public class StaticController {
 
 		final int i = resourceName.lastIndexOf(".");
 		if (i <= -1) {
-			response.httpStatus(HttpStatusEnum.HTTP_500.getStatus())
-					.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes())
-					.body(J.toJSONString(CR.error("不支持无后缀的文件")));
+			response.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_500);
+			response.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes());
+			response	.body(J.toJSONString(CR.error("不支持无后缀的文件")));
 			return;
 		}
 
@@ -107,7 +107,7 @@ public class StaticController {
 		final Map<String, String> ctm = SERVER_CONFIGURATION.getStaticControllerContentType();
 		final String ct = ctm.get(sn);
 		if (STU.isEmpty(ct)) {
-			response.httpStatus(HttpStatusEnum.HTTP_500.getStatus())
+			response.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_500)
 					.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes())
 					.body(J.toJSONString(CR.error("不支持的文件类型")));
 			return;
@@ -194,8 +194,8 @@ public class StaticController {
 	private static void httpStatus403(final ZResponse response) {
 		response
 		.contentType(ContentTypeEnum.APPLICATION_JSON.getTypeBytes())
-		.httpStatus(HttpStatusEnum.HTTP_403.getStatus())
-		.body(J.toJSONString(CR.error(HttpStatusEnum.HTTP_403.getMessage())));
+		.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_403)
+		.body(J.toJSONString(CR.error(HttpStatusCodeEnum.HTTP_403.getReasonPhrase())));
 	}
 
 }

@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 
 /**
  * 预分配httpStatus对应的byte[]，避免每次响应都getBytes
@@ -13,9 +13,9 @@ import vo.vortex.enums.HttpStatusEnum;
  * @author zhangzhen
  * @date 2026年7月6日 04:45:01
  */
-public final class HttpStatusBytes {
+public final class HttpStatusCodeBytes {
 
-	private static final int HTTP_STATUS_100 = HttpStatusEnum.HTTP_100.getStatus();
+	private static final int HTTP_STATUS_100 = HttpStatusCodeEnum.HTTP_100.getStatusCode();
 
 	private static byte[][] CACHE;
 
@@ -34,8 +34,8 @@ public final class HttpStatusBytes {
 	}
 
 	static {
-		final List<Integer> hsl = Arrays.stream(HttpStatusEnum.values())
-							.map(HttpStatusEnum::getStatus)
+		final List<Integer> hsl = Arrays.stream(HttpStatusCodeEnum.values())
+							.map(HttpStatusCodeEnum::getStatusCode)
 							.collect(Collectors.toList());
 
 		CACHE = new byte[hsl.get(hsl.size() - 1) + 1][];

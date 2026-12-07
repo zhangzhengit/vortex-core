@@ -31,7 +31,7 @@ import vo.vortex.common.RU;
 import vo.vortex.common.STU;
 import vo.vortex.configuration.properties.ZConfigurationProperties;
 import vo.vortex.core.ZApplicationStartupInfo;
-import vo.vortex.enums.HttpStatusEnum;
+import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.exception.TypeNotSupportedExcpetion;
 import vo.vortex.exception.ValidatedException;
 import vo.vortex.http.Task;
@@ -76,7 +76,7 @@ public class ZValidator {
 		if (!ZValidator.isZMinZMaxSupported(p.getType())) {
 			throw new ValidatedException("@" + ZPositive.class.getSimpleName()
 					+ " 只能用于Byte,Short,Integer,Long,Float,Double,BigDecimal,BigInteger,AtomicLong,AtomicInteger类型,当前用于["
-					+ p.getName() + "]",HttpStatusEnum.HTTP_400.getStatus());
+					+ p.getName() + "]",HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final double doubleValue = ((Number) value).doubleValue();
@@ -122,7 +122,7 @@ public class ZValidator {
 			final String format = String.format(message, t + pName, v)
 					+ (STU.isEmpty(itemName) ? "" : ("\r\n\t" + "请配置[" + itemName + "]为大于0的值"));
 
-			throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+			throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 	}
@@ -168,7 +168,7 @@ public class ZValidator {
 
 			final String t = object.getClass().getSimpleName() + "." + field.getName();
 			final String format = String.format(message, t, v);
-			throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+			throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 	}
@@ -188,7 +188,7 @@ public class ZValidator {
 		if (!ZValidator.isString(v.getClass())) {
 			throw new ValidatedException(
 					"@" + ZLength.class.getSimpleName() + " 只能用于 String类型,当前用于字段[" + field.getName() + "]",
-					HttpStatusEnum.HTTP_400.getStatus());
+					HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final String s = (String) v;
@@ -207,7 +207,7 @@ public class ZValidator {
 					String.valueOf(s.length()))
 					+ (STU.isEmpty(itemName) ? ""
 							: ("\r\n\t" + "请配置[" + itemName + "]为在[" + zl.min() + "]和[" + zl.max() + "]之间"));
-			throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+			throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 	}
@@ -222,7 +222,7 @@ public class ZValidator {
 		if (!type.getCanonicalName().equals(String.class.getCanonicalName())) {
 			throw new ValidatedException(
 					"@" + ZStartWith.class.getSimpleName() + " 只能用于 String类型,当前用于字段[" + field.getName() + "]",
-					HttpStatusEnum.HTTP_400.getStatus());
+					HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final Object value = RU.getFiledValue(object, field);
@@ -250,7 +250,7 @@ public class ZValidator {
 			final String format = String.format(message, t + pName, prefix)
 					+ (STU.isEmpty(itemName) ? "" : ("\r\n\t" + "请配置[" + itemName + "]为以[" + prefix + "]开始"));
 
-			throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+			throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 	}
 
@@ -264,7 +264,7 @@ public class ZValidator {
 		if (!type.getCanonicalName().equals(String.class.getCanonicalName())) {
 			throw new ValidatedException(
 					"@" + ZStartWith.class.getSimpleName() + " 只能用于 String类型,当前用于字段[" + field.getName() + "]",
-					HttpStatusEnum.HTTP_400.getStatus());
+					HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final Object value = RU.getFiledValue(object, field);
@@ -290,7 +290,7 @@ public class ZValidator {
 			final String format = String.format(message, t + pName, endsWith.suffix())
 					+ (STU.isEmpty(itemName) ? "" : ("\r\n\t" + "请配置[" + itemName + "]为以[" + endsWith.suffix() + "]结尾"));
 
-			throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+			throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 	}
 
@@ -304,7 +304,7 @@ public class ZValidator {
 		if (!ZValidator.isZMinZMaxSupported(pvClass)) {
 			throw new ValidatedException("@" + ZMin.class.getSimpleName()
 					+ " 只能用于Byte,Short,Integer,Long,Float,Double,BigDecimal,BigInteger,AtomicLong,AtomicInteger类型,当前用于["
-					+ p.getName() + "]", HttpStatusEnum.HTTP_400.getStatus());
+					+ p.getName() + "]", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final String canonicalName = pvClass.getCanonicalName();
@@ -364,7 +364,7 @@ public class ZValidator {
 		if (!ZValidator.isZMinZMaxSupported(pvClass)) {
 			throw new ValidatedException("@" + ZMin.class.getSimpleName()
 					+ " 只能用于Byte,Short,Integer,Long,Float,Double,BigDecimal,BigInteger,AtomicLong,AtomicInteger类型,当前用于["
-					+ p.getName() + "]", HttpStatusEnum.HTTP_400.getStatus());
+					+ p.getName() + "]", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		final String canonicalName = pvClass.getCanonicalName();
@@ -432,7 +432,7 @@ public class ZValidator {
 		if (!ZValidator.isZMinZMaxSupported(fvClass)) {
 			throw new ValidatedException("@" + ZMin.class.getSimpleName()
 					+ " 只能用于Byte,Short,Integer,Long,Float,Double,BigDecimal,BigInteger,AtomicLong,AtomicInteger类型,当前用于字段["
-					+ field.getName() + "]", HttpStatusEnum.HTTP_400.getStatus());
+					+ field.getName() + "]", HttpStatusCodeEnum.HTTP_400.getStatusCode());
 		}
 
 		if (fvClass == Byte.class) {
@@ -524,7 +524,7 @@ public class ZValidator {
 
 		final String format = String.format(message, t + pName)
 				+ (STU.isEmpty(itemName) ? "" : ("\r\n\t" + "请配置[" + itemName + "]为非empty值"));
-		throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+		throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 	}
 
 	private static void validatedZMax(final Object object, final Field field) {
@@ -695,7 +695,7 @@ public class ZValidator {
 
 		final String format = String.format(message, t + pName)
 				+ (STU.isEmpty(itemName) ? "" : ("\r\n\t" + "请配置[" + itemName + "]"));
-		throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+		throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 	}
 
 	/**
@@ -740,7 +740,7 @@ public class ZValidator {
 
 		final String format = String.format(message, t + pName, max, maxFiledValue)
 				+ (STU.isEmpty(itemName) ? "" : ("\r\n\t" + "请配置[" + itemName + "]为不大于[" + max + "]"));
-		throw new ValidatedException(format, HttpStatusEnum.HTTP_400.getStatus());
+		throw new ValidatedException(format, HttpStatusCodeEnum.HTTP_400.getStatusCode());
 	}
 
 	public static final Set<String> BAOHAN = Set.of("vo.vortex.configuration",
@@ -840,7 +840,7 @@ public class ZValidator {
 					} catch (final Exception e) {
 						final String message = Task.gExceptionMessage(e);
 						throw new ValidatedException("@" + ZCustom.class.getSimpleName() + ".cls 指定的类型["
-								+ customClass + "]初始化异常,message=" + message,HttpStatusEnum.HTTP_400.getStatus());
+								+ customClass + "]初始化异常,message=" + message,HttpStatusCodeEnum.HTTP_400.getStatusCode());
 					}
 
 				}

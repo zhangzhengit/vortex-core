@@ -45,6 +45,7 @@ public class STU {
 	public static final int EQUALS_LENGTH = EQUALS.length();
 	public static final String SEMICOLON = ";";
 	public static final String SAPCE = " ";
+	public static final byte[] SAPCE_BYTE = SAPCE.getBytes();
 	public static final char SPACE_CHAR = ' ';
 	public static final char Q_CHAR = '?';
 	public static final byte Q_BYTE = Q_CHAR;
