@@ -9,8 +9,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
-import org.w3c.dom.css.ElementCSSInlineStyle;
-
 import vo.vortex.common.AU;
 import vo.vortex.common.Hash;
 import vo.vortex.common.STU;
@@ -709,7 +707,11 @@ public class ZResponse {
 			}
 			this.arrayAdd(h.getNameBytes());
 			this.arrayAdd(STU.COLON_BYTES);
-			this.arrayAdd(h.getValueBytes());
+			// 值为空，不能有空格
+			if (!AU.isEmpty(h.getValueBytes())) {
+				this.arrayAdd(STU.SAPCE_BYTE);
+				this.arrayAdd(h.getValueBytes());
+			}
 			this.arrayAdd(STU.CRLF_BYTES);
 		}
 
