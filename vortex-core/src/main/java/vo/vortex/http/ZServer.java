@@ -30,8 +30,6 @@ public class ZServer {
 
 	private static final ZLog2 LOG = ZLog2.getInstance();
 
-	public static final int MIN_CORE_POOL_SIZE = Runtime.getRuntime().availableProcessors() * 8;
-
 	/**
 	 * 此值，恢复很久以前的配置项：允许等待的任务个数
 	 */
@@ -60,9 +58,9 @@ public class ZServer {
 
 	private static final ThreadPoolExecutor es = ENABLE_VIRTUAL_THREAD ? null
 			: new ThreadPoolExecutor(
-			Math.min(MIN_CORE_POOL_SIZE, SERVER_CONFIGURATIONPROPERTIES.getThreadCount()),
-					SERVER_CONFIGURATIONPROPERTIES.getThreadCount(), 1, TimeUnit.MINUTES,
-					new ArrayBlockingQueue<>(ABQ_CAPACITY), (ThreadFactory) r -> {
+		SERVER_CONFIGURATIONPROPERTIES.getThreadCountMin(),
+	SERVER_CONFIGURATIONPROPERTIES.getThreadCountMax(), 1, TimeUnit.MINUTES,
+			new ArrayBlockingQueue<>(ABQ_CAPACITY), (ThreadFactory) r -> {
 						Objects.requireNonNull(r);
 						final Thread thread = new Thread(r, gTName());
 						thread.setDaemon(true);
@@ -105,6 +103,8 @@ public class ZServer {
 		LOG.debug("httpServer启动成功,port={}", serverPort);
 
 		this.serverStarted = true;
+
+		es.prestartAllCoreThreads();
 
 		while (true) {
 			final Socket socket = ZServer.accept(serverSocket);

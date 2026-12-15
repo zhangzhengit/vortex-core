@@ -123,14 +123,25 @@ public class ServerConfigurationProperties {
 	private String threadName = "vhT-"; //$NON-NLS-1$
 
 	/**
-	 * 处理http请求的线程的平台线程的个数
+	 * 处理http请求的线程的平台线程的最低个数，线程池的corePoolSize参数，
+	 * 线程池启动时会一次性创建此数量的线程。
+	 * 注意：是[平台]线程个数，仅当[server.thread.virtual]配置为false，即：使用平台线程的
+	 * 情况下，本配置项才生效
+	 */
+	@ZNotNull
+	@ZMin(min = 1)
+	@ZMax(max = 10000)
+	private Integer threadCountMin = Runtime.getRuntime().availableProcessors() * 8;
+
+	/**
+	 * 处理http请求的线程的平台线程的最大个数，线程池的maximumPoolSize参数
 	 * 注意：是[平台]线程个数，仅当[server.thread.virtual]配置为false，即：使用平台线程的
 	 * 情况下，本配置项才生效
 	 */
 	@ZNotNull
 	@ZMin(min = 8)
 	@ZMax(max = 10000)
-	private Integer threadCount = Runtime.getRuntime().availableProcessors() * 8;
+	private Integer threadCountMax = Runtime.getRuntime().availableProcessors() * 8;
 
 	/**
 	 * 是否启用静态资源的缓存
@@ -875,12 +886,20 @@ public class ServerConfigurationProperties {
 		this.threadVirtual = threadVirtual;
 	}
 
-	public Integer getThreadCount() {
-		return this.threadCount;
+	public Integer getThreadCountMax() {
+		return this.threadCountMax;
 	}
 
-	public void setThreadCount(final Integer threadCount) {
-		this.threadCount = threadCount;
+	public void setThreadCountMax(final Integer threadCountMax) {
+		this.threadCountMax = threadCountMax;
+	}
+
+	public Integer getThreadCountMin() {
+		return this.threadCountMin;
+	}
+
+	public void setThreadCountMin(final Integer threadCountMin) {
+		this.threadCountMin = threadCountMin;
 	}
 
 	public boolean isKeepAliveEnable() {
