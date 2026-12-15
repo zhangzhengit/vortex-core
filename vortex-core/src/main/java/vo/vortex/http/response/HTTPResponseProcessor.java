@@ -33,6 +33,9 @@ public class HTTPResponseProcessor {
 	private static final boolean RESPONSE_Z_SESSION_ID = ZContext
 			.getBean(ServerConfigurationProperties.class).isResponseZSessionId();
 
+	private static final boolean IS_KEEP_ALIVE_ENABLE = ZContext
+			.getBean(ServerConfigurationProperties.class).isKeepAliveEnable();
+
 	/**
 	 * 注意:这个76是根据当前 setZSessionId 方法中response.cookie(cookie)的cookie实现方式来确定的，
 	 * 如果以后cookie的生成方式改了，这个值也要改
@@ -109,13 +112,20 @@ public class HTTPResponseProcessor {
 				response.setETagIfZETagPresent(request, response.getBody(), ETagEnum.STRONG);
 			}
 
+			if (!IS_KEEP_ALIVE_ENABLE) {
+				response.header(HeaderEnum.CONNECTION.getNameBytes(), ConnectionEnum.CLOSE.getValueBytes());
+			}
+
 			response.write();
 
 		} catch (final Exception e) {
 			// 这里不能关闭，因为外面的异常处理器类还要write，继续抛
 			throw e;
 		} finally {
-			if (!request.isKeepAlive() || ((response != null) && (response.getConnectionEnum() == ConnectionEnum.CLOSE))) {
+			if (!request.isKeepAlive()
+					|| ((response != null) && (response.getConnectionEnum() == ConnectionEnum.CLOSE))
+					|| !IS_KEEP_ALIVE_ENABLE
+					) {
 				ZConnectionTL.get().closeOutputStreamAndSocket();
 			}
 		}

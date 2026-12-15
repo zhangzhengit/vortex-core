@@ -38,6 +38,8 @@ public class ZConnection {
 
 	private static final byte[] SERVER_NAME_BYTES = ZContext
 			.getBean(ServerConfigurationProperties.class).getName().getBytes();
+	private static final boolean IS_KEEP_ALIVE_ENABLE = ZContext
+			.getBean(ServerConfigurationProperties.class).isKeepAliveEnable();
 
 
 	private static final TaskRequestHandler requestHandler = ZContext.getBean(TaskRequestHandler.class);
@@ -128,6 +130,10 @@ public class ZConnection {
 					}
 				} else {
 					// FIXME 2026年6月30日 19:36:27 zhangzhen : 不应该走到这里，限制一下，或抛异常提示下
+				}
+
+				if (!IS_KEEP_ALIVE_ENABLE) {
+					closed = true;
 				}
 
 				parseStatusEnum = process;

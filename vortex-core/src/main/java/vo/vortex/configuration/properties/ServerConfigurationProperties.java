@@ -299,6 +299,12 @@ public class ServerConfigurationProperties {
 	private int staticResponseBufferSize = 1024 * 512;
 
 	/**
+	 * 是否开启长连接，默认值：true
+	 */
+	@ZNotNull
+	private boolean keepAliveEnable = true;
+
+	/**
 	 * 长连接超时时间，一个长连接超过此时间则关闭，单位：秒
 	 */
 	@ZNotNull
@@ -875,6 +881,14 @@ public class ServerConfigurationProperties {
 
 	public void setThreadCount(final Integer threadCount) {
 		this.threadCount = threadCount;
+	}
+
+	public boolean isKeepAliveEnable() {
+		return this.keepAliveEnable;
+	}
+
+	public void setKeepAliveEnable(final boolean keepAliveEnable) {
+		this.keepAliveEnable = keepAliveEnable;
 	}
 
 }
