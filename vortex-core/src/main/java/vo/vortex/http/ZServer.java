@@ -104,7 +104,9 @@ public class ZServer {
 
 		this.serverStarted = true;
 
-		es.prestartAllCoreThreads();
+		if (!ENABLE_VIRTUAL_THREAD) {
+			es.prestartAllCoreThreads();
+		}
 
 		while (true) {
 			final Socket socket = ZServer.accept(serverSocket);
