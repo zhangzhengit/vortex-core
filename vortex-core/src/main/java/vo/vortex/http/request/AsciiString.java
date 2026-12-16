@@ -27,6 +27,17 @@ public class AsciiString {
 		return new String(x);
 	}
 
+	public static byte[] toLowerCaseAsciiByte(final byte[] bytes) {
+
+		final byte[] x = Arrays.copyOfRange(bytes, 0, bytes.length);
+
+		for (int i = 0; i < x.length; i++) {
+			x[i] = toLowerCaseAsciiByte(x[i]);
+		}
+
+		return x;
+	}
+
 	public static byte toLowerCaseAsciiByte(final byte b) {
 		if ((b >= 'A') && (b <= 'Z')) {
 			return (byte) (b + 32);

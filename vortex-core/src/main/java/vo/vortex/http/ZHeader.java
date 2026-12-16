@@ -2,6 +2,10 @@ package vo.vortex.http;
 
 import java.util.Arrays;
 
+import vo.vortex.common.AU;
+import vo.vortex.common.BU;
+import vo.vortex.exception.ResponseException;
+
 /**
  * byte[]形式的header
  *
@@ -14,6 +18,12 @@ public class ZHeader {
 	private final byte[] valueBytes;
 
 	public ZHeader(final byte[] nameBytes, final byte[] valueBytes) {
+		if (AU.isEmpty(nameBytes)) {
+			throw new ResponseException("响应头name不能为空");
+		}
+		if (!BU.isTChar(nameBytes)) {
+			throw new ResponseException("响应头name必须是TChar");
+		}
 		this.nameBytes = nameBytes;
 		this.valueBytes = valueBytes;
 	}

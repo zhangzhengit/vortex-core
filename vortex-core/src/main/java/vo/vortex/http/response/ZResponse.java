@@ -25,11 +25,13 @@ import vo.vortex.enums.HeaderEnum;
 import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.enums.TransferEncodingEnum;
 import vo.vortex.exception.CookieException;
+import vo.vortex.exception.ResponseException;
 import vo.vortex.html.FIS;
 import vo.vortex.http.ZConnection;
 import vo.vortex.http.ZConnectionTL;
 import vo.vortex.http.ZCookie;
 import vo.vortex.http.ZHeader;
+import vo.vortex.http.request.AsciiString;
 import vo.vortex.http.request.ReqeustInfo;
 import vo.vortex.http.request.ZRequest;
 
@@ -389,15 +391,28 @@ public class ZResponse {
 
 
 	public ZResponse header(final byte[] nameBytes,final byte[] valueBytes) {
-		if (Arrays.equals(HeaderEnum.CONTENT_TYPE.getNameBytes(), nameBytes)) {
+		if (AU.isEmpty(nameBytes)) {
+			throw new ResponseException("响应头name不能为空");
+		}
+		if (!BU.isTChar(nameBytes)) {
+			throw new ResponseException("响应头name必须是TChar");
+		}
+
+		final byte[] lNB = AsciiString.toLowerCaseAsciiByte(nameBytes);
+
+		if (Arrays.equals(HeaderEnum.CONTENT_TYPE.getNameBytes(), lNB)) {
 			throw new IllegalArgumentException(HeaderEnum.CONTENT_TYPE.getName() + " 使用 contentType 方法来设置");
 		}
-		this.header(new ZHeader(nameBytes, valueBytes));
+		this.header(new ZHeader(lNB, valueBytes));
 
 		return this;
 	}
 
 	public ZResponse header(final String name, final String value) {
+		if (STU.isBlank(name)) {
+			throw new ResponseException("响应头name不能为空");
+		}
+
 		if (HeaderEnum.CONTENT_TYPE.getName().equals(name)) {
 			throw new IllegalArgumentException(HeaderEnum.CONTENT_TYPE.getName() + " 使用 contentType 方法来设置");
 		}
