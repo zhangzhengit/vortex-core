@@ -73,6 +73,13 @@ public class ReU {
 		return r;
 	}
 
+	public static ZResponse response505(final String message, final boolean keepAlive) {
+		final String m = HttpStatusCodeEnum.HTTP_505.getReasonPhrase() + " " + message;
+		final ZResponse r = jsonResponse(keepAlive)
+				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_505)
+				.body(J.toJSONString(CR.error(m)));
+		return r;
+	}
 	public static ZResponse response404(final String message, final boolean keepAlive) {
 		final ZResponse r = jsonResponse(keepAlive)
 				.httpStatusCodeEnum(HttpStatusCodeEnum.HTTP_404)

@@ -33,7 +33,6 @@ public class H {
 					LocalDateTime.now() + " "
 							+ "已完成次数 = " + c);
 //			r("localhost:80", rawRequest);
-			r("47.95.221.254:11111", rawRequest);
 		});
 		for (int c = 1; c <= n; c++) {
 		}

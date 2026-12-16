@@ -221,8 +221,9 @@ public class HttpRequestProcessor {
 
 		final byte[] versionBytes = Arrays.copyOfRange(requestLineBytes, hI, requestLineBytes.length);
 		if (!isHttp11(versionBytes)) {
-			// FIXME 2024年12月19日 下午1:41:45 zhangzhen : ab 命令测试会走到异常，要不要抛异常以后再看
-						//				throw new IllegalArgumentException("请求行错误：HTTP版本错误,本服务器支持HTTP/1.1")
+			final ZResponse response505 = ReU.response505("", false);
+			pd.setException(response505);
+			return HttpParseStatusEnum.EXCEPTION;
 		}
 
 		pd.setHttpVersionBytes(versionBytes);
