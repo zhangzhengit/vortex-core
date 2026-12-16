@@ -268,9 +268,16 @@ public class HttpRequestProcessor {
 
 		pd.setHeaderEndIndex(headerEndIndex);
 
-		final long contentLength = gContentLength(array, pd);
+		long contentLength = -1;
+		try {
+			contentLength = gContentLength(array, pd);
+		} catch (final NumberFormatException e) {
+			final ZResponse response400 = ReU.response400("", false);
+			pd.setException(response400);
+			return HttpParseStatusEnum.EXCEPTION;
+		}
+
 		if (contentLength <= -1) {
-			// 无Content-Length，直接跳到结束
 			return HttpParseStatusEnum.PARSE_END;
 		}
 
