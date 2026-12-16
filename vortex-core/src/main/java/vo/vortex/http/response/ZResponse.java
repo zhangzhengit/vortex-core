@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 import vo.vortex.common.AU;
+import vo.vortex.common.BU;
 import vo.vortex.common.Hash;
 import vo.vortex.common.STU;
 import vo.vortex.common.ZArray;
@@ -23,6 +24,7 @@ import vo.vortex.enums.ETagEnum;
 import vo.vortex.enums.HeaderEnum;
 import vo.vortex.enums.HttpStatusCodeEnum;
 import vo.vortex.enums.TransferEncodingEnum;
+import vo.vortex.exception.CookieException;
 import vo.vortex.html.FIS;
 import vo.vortex.http.ZConnection;
 import vo.vortex.http.ZConnectionTL;
@@ -242,6 +244,13 @@ public class ZResponse {
 	}
 
 	public ZResponse cookie(final String name,final String value) {
+		if (STU.isBlank(name)) {
+			throw new CookieException("name不能为空");
+		}
+
+		if (!BU.isTChar(name.getBytes())) {
+			throw new CookieException("name必须是TChar");
+		}
 
 		final byte[] nameBytes = name.getBytes();
 		final byte[] valueBytes = value.getBytes();

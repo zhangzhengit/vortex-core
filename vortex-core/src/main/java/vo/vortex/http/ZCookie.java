@@ -2,9 +2,11 @@ package vo.vortex.http;
 
 import java.util.Date;
 
+import vo.vortex.common.BU;
 import vo.vortex.common.STU;
 import vo.vortex.common.ZDateUtil;
 import vo.vortex.enums.SameSiteEnum;
+import vo.vortex.exception.CookieException;
 
 /**
  * Cookie
@@ -122,6 +124,14 @@ public class ZCookie {
 
 	public ZCookie(final String name, final String value) {
 		this.name = name;
+		if (STU.isBlank(name)) {
+			throw new CookieException("name不能为空");
+		}
+
+		if (!BU.isTChar(name.getBytes())) {
+			throw new CookieException("name必须是TChar");
+		}
+
 		this.value = value;
 	}
 

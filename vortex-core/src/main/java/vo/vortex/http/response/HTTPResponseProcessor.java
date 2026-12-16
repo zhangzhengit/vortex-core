@@ -65,7 +65,7 @@ public class HTTPResponseProcessor {
 
 			response.write();
 
-			if (e instanceof IOException) {
+			if ((e instanceof IOException) || !IS_KEEP_ALIVE_ENABLE) {
 				ZConnectionTL.get().closeOutputStreamAndSocket();
 			}
 		} finally {
@@ -124,7 +124,9 @@ public class HTTPResponseProcessor {
 		} finally {
 			if (!request.isKeepAlive()
 					|| ((response != null) && (response.getConnectionEnum() == ConnectionEnum.CLOSE))
-					|| !IS_KEEP_ALIVE_ENABLE
+					// XXX 这里不能加入 !IS_KEEP_ALIVE_ENABLE，因为外面的catch里还要响应，在这里close了
+					// 客户端就收不到响应了
+//					|| !IS_KEEP_ALIVE_ENABLE
 					) {
 				ZConnectionTL.get().closeOutputStreamAndSocket();
 			}
