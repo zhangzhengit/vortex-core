@@ -6,7 +6,7 @@ package vo.vortex.exception;
  * @author zhangzhen
  * @date 2026年6月25日 16:55:13
  */
-public class CompressException extends ZFException {
+public class CompressException extends ResponseException {
 
 	private static final long serialVersionUID = 1L;
 

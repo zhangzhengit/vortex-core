@@ -8,7 +8,7 @@ package vo.vortex.exception;
  * @date 2023年11月8日
  *
  */
-public class CacheExpireDeclarationException extends ZFException {
+public class CacheExpireDeclarationException extends StartupException {
 
 	private static final long serialVersionUID = 1L;
 

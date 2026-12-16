@@ -7,7 +7,7 @@ package vo.vortex.exception;
  * @date 2023年10月22日
  *
  */
-public class FormPairParseException extends ZFException {
+public class FormPairParseException extends RequestException {
 
 	private static final long serialVersionUID = 1L;
 

@@ -6,7 +6,7 @@ package vo.vortex.exception;
  * @author zhangzhen
  * @date 2026年11月20日 19:58:33
  */
-public class HeaderParseException extends ZFException {
+public class HeaderParseException extends RequestException {
 
 	private static final long serialVersionUID = 1L;
 

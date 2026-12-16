@@ -7,7 +7,7 @@ package vo.vortex.exception;
  * @date 2025年1月20日 下午9:01:12
  *
  */
-public class BodyTooLargeException extends ZFException{
+public class BodyTooLargeException extends RequestException{
 
 	private static final long serialVersionUID = 1L;
 
@@ -20,5 +20,5 @@ public class BodyTooLargeException extends ZFException{
 	public BodyTooLargeException(final String message, final int httpStatus) {
 		super(PREFIX + message, httpStatus);
 	}
- 
+
 }

@@ -8,7 +8,7 @@ package vo.vortex.exception;
  * @date 2023年10月31日
  *
  */
-public class ResourceNotExistException extends ZFException {
+public class ResourceNotExistException extends RequestException {
 
 	private static final long serialVersionUID = 1L;
 

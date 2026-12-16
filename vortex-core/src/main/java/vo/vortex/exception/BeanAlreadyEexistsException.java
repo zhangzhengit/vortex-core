@@ -7,7 +7,7 @@ package vo.vortex.exception;
  * @date 2023年11月15日
  *
  */
-public class BeanAlreadyEexistsException extends ZFException {
+public class BeanAlreadyEexistsException extends StartupException {
 
 	private static final long serialVersionUID = 7598188348363634272L;
 

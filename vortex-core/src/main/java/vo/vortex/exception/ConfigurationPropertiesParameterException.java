@@ -9,7 +9,7 @@ import vo.vortex.configuration.properties.ZConfigurationProperties;
  * @date 2023年11月9日
  *
  */
-public class ConfigurationPropertiesParameterException extends ZFException {
+public class ConfigurationPropertiesParameterException extends StartupException {
 
 	private static final long serialVersionUID = 1L;
 

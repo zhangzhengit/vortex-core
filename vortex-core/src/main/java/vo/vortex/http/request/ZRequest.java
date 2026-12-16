@@ -511,8 +511,7 @@ public class ZRequest {
 		parseRequest(this);
 	}
 
-	private static ZRequest parseRequest(final ZRequest request) {
-		if (CU.isEmpty(request.arList)) {
+	private static ZRequest parseRequest(final ZRequest request) { if (CU.isEmpty(request.arList)) {
 			return request;
 		}
 

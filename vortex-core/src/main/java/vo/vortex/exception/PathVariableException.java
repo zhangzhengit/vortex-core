@@ -9,7 +9,7 @@ import vo.vortex.anno.ZPathVariable;
  * @date 2023年11月8日
  *
  */
-public class PathVariableException extends ZFException {
+public class PathVariableException extends RequestException {
 
 	private static final long serialVersionUID = 1L;
 

@@ -9,7 +9,7 @@ import vo.vortex.http.request.RequestParam;
  * @date 2025年1月19日 下午12:43:18
  *
  */
-public class ParsingRequestParamException extends ZFException {
+public class ParsingRequestParamException extends RequestException {
 
 	private static final long serialVersionUID = 1L;
 	public static final String PREFIX = "@" + RequestParam.class.getSimpleName() + " 参数解析异常：";

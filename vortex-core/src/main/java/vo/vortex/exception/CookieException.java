@@ -7,7 +7,7 @@ package vo.vortex.exception;
  * @author zhangzhen
  * @date 2026年12月16日 12:26:10
  */
-public class CookieException extends ZFException {
+public class CookieException extends ResponseException {
 
 	private static final long serialVersionUID = 1L;
 
