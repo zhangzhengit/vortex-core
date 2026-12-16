@@ -352,6 +352,14 @@ public class HttpRequestProcessor {
 				pd.getRequestLineEndIndex() + STU.CRLF.length());
 		if (clIndex > -1) {
 			final int clEIndex = AU.search(array.getRawArray(), array.length(), STU.CRLF_BYTES, 1, clIndex);
+
+			// 先判断是否多个CL头
+			final int cl2Index = AU.search(array.getRawArray(), array.length(), CONTENT_LENGTH_BYTES, 1,
+					clEIndex);
+			if (cl2Index > -1) {
+				throw new NumberFormatException("Content-Length头重复");
+			}
+
 			if (clEIndex > clIndex) {
 
 				final int cI = AU.indexOfKeyword(array.getRawArray(), clIndex, STU.COLON_C_BYTE);
