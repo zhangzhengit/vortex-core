@@ -216,13 +216,14 @@ public class HttpRequestProcessor {
 
 		final int hI = AU.search(requestLineBytes, requestLineBytes.length, HTTP_BYTES, 1, 4);
 		if (hI <= -1) {
-			throw new IllegalArgumentException("请求行错误：找不到HTTP版本");
+			// 行无HTTP/字符，响应400
+			pd.setException(ReU.response400("", false));
+			return HttpParseStatusEnum.EXCEPTION;
 		}
 
 		final byte[] versionBytes = Arrays.copyOfRange(requestLineBytes, hI, requestLineBytes.length);
 		if (!isHttp11(versionBytes)) {
-			final ZResponse response505 = ReU.response505("", false);
-			pd.setException(response505);
+			pd.setException(ReU.response505("", false));
 			return HttpParseStatusEnum.EXCEPTION;
 		}
 
