@@ -234,8 +234,17 @@ public class HttpRequestProcessor {
 
 
 	private static boolean isHttp11(final byte[] httpVersionBytes) {
-		return (ZRequest.HTTP_11_BYTES.length == httpVersionBytes.length)
-				&& Arrays.equals(ZRequest.HTTP_11_BYTES, httpVersionBytes);
+		if (ZRequest.HTTP_11_BYTES.length != httpVersionBytes.length) {
+			return false;
+		}
+
+		for (int i = httpVersionBytes.length; i-- > 0;) {
+			if (httpVersionBytes[i] != ZRequest.HTTP_11_BYTES[i]) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -270,13 +279,13 @@ public class HttpRequestProcessor {
 		pd.setHeaderEndIndex(headerEndIndex);
 
 		long contentLength = -1;
-		try {
+//		try {
 			contentLength = gContentLength(array, pd);
-		} catch (final NumberFormatException e) {
-			final ZResponse response400 = ReU.response400("", false);
-			pd.setException(response400);
-			return HttpParseStatusEnum.EXCEPTION;
-		}
+//		} catch (final NumberFormatException e) {
+//			final ZResponse response400 = ReU.response400("", false);
+//			pd.setException(response400);
+//			return HttpParseStatusEnum.EXCEPTION;
+//		}
 
 		if (contentLength <= -1) {
 			return HttpParseStatusEnum.PARSE_END;
@@ -355,11 +364,11 @@ public class HttpRequestProcessor {
 			final int clEIndex = AU.search(array.getRawArray(), array.length(), STU.CRLF_BYTES, 1, clIndex);
 
 			// 先判断是否多个CL头
-			final int cl2Index = AU.search(array.getRawArray(), array.length(), CONTENT_LENGTH_BYTES, 1,
-					clEIndex);
-			if (cl2Index > -1) {
-				throw new NumberFormatException("Content-Length头重复");
-			}
+//			final int cl2Index = AU.search(array.getRawArray(), array.length(), CONTENT_LENGTH_BYTES, 1,
+//					clEIndex);
+//			if (cl2Index > -1) {
+//				throw new NumberFormatException("Content-Length头重复");
+//			}
 
 			if (clEIndex > clIndex) {
 
