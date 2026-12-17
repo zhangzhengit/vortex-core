@@ -29,7 +29,7 @@ public class AsciiString {
 
 	public static byte[] toLowerCaseAsciiByte(final byte[] bytes) {
 
-		final byte[] x = Arrays.copyOfRange(bytes, 0, bytes.length);
+		final byte[] x = bytes.clone();
 
 		for (int i = 0; i < x.length; i++) {
 			x[i] = toLowerCaseAsciiByte(x[i]);
