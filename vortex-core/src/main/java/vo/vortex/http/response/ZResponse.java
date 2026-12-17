@@ -1000,7 +1000,6 @@ public class ZResponse {
 	private void addBody(final byte[] compressBody) {
 		if (compressBody != null) {
 			this.arrayAdd(compressBody);
-			this.arrayAdd(CRLF_BYTES);
 		}
 	}
 
